@@ -56,3 +56,14 @@ A transaction counts as **fraud** if it appears in `data/chargebacks.csv`.
 | Legitimate purchase dollars sent to review | Value of good purchases delayed by review |
 
 Low, medium and high always appear in the summary, even when a label has no transactions, so an empty "high" group is easy to spot.
+
+## Known limitations and future improvements
+
+**Data limitations.** The sample has only 20 transactions, 12 accounts and 8 chargebacks. A single transaction moves the detection rate by 12.5 points. A transaction counts as legitimate if it has no chargeback, but some fraud is never disputed, so the false-positive count may be overstated. Some account fields disagree with each other (for example, `account_age_days` vs. `signup_date`). Those fields are not used in scoring.
+
+**Threshold optimization (future, not implemented).** The current points and cutoffs (high 60+, medium 30+) were kept as they are so the rule fixes could be measured on their own. On this sample, the three legitimate transactions sent to review score 30–35. Two are large VIP travel bookings and one is on an account with prior chargebacks. A medium cutoff of 40 would avoid reviewing them and still catch all 8 fraud cases here. **Do not change the cutoffs based on this sample alone.** Any threshold or weight change should:
+
+1. Be tested on a larger dataset with enough fraud cases to measure the trade-off reliably (for example, several months of transactions).
+2. Compare detection rate, review precision, fraud loss missed, and analyst workload at each candidate cutoff.
+3. Be approved by fraud operations and business owners, who decide how much missed fraud is acceptable in exchange for fewer customer reviews.
+4. Be made as its own change, with tests updated to the new values.

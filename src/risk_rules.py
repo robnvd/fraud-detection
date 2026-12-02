@@ -7,7 +7,7 @@ def score_transaction(tx: Dict) -> int:
     """Return a simple fraud risk score from 0 to 100."""
     score = 0
 
-    # Risky devices (e.g. emulators, known-bad fingerprints) add risk.
+    # High device risk scores add risk.
     if tx["device_risk_score"] >= 70:
         score += 25
     elif tx["device_risk_score"] >= 40:
